@@ -62,6 +62,13 @@ module Decidim
       # the resolver.
       def clear_cache
         Rails.cache.delete_matched("#{cache_key_base}/*")
+        # The pattern above does not match the "organization" key itself on
+        # stores that match it as a glob, such as `RedisCacheStore`.
+        Rails.cache.delete(cache_key_base)
+        # The cells (e.g. the content blocks on the front page and the activity
+        # items) cache their rendered HTML under keys that do not change with
+        # the customized terms.
+        Rails.cache.delete_matched("cells/*")
       rescue NotImplementedError, NoMethodError, ArgumentError
         # Some cache store, such as `ActiveSupport::Cache::MemCacheStore`
         # do not support `delete_matched`.

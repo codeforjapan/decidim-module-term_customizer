@@ -139,6 +139,17 @@ describe Decidim::TermCustomizer::Loader do
       end
     end
 
+    it "matches the cache keys of the content block cells" do
+      [
+        Decidim::ContentBlocks::HeroCell,
+        Decidim::ParticipatoryProcesses::ContentBlocks::HighlightedProcessesCell
+      ].each do |cell|
+        key = cell.state_cache_key(:show, "abc")
+        # `RedisCacheStore#delete_matched` matches the keys as a glob
+        expect(File.fnmatch("cells/*content_blocks/*", key)).to be(true), key
+      end
+    end
+
     # The MemCacheStore does not implement `delete_matched` which allows us to
     # test the `clear_cache` functionality when the cache implementation raises
     # a `NotImplementedError`.

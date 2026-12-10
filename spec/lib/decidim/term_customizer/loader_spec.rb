@@ -79,7 +79,7 @@ describe Decidim::TermCustomizer::Loader do
           "decidim_term_customizer/system"
         )
         expect(Rails.cache).to receive(:delete_matched).with(
-          "cells/*content_blocks/*"
+          "cells/*"
         )
 
         subject.clear_cache
@@ -95,7 +95,7 @@ describe Decidim::TermCustomizer::Loader do
           "decidim_term_customizer/organization_#{organization.id}"
         )
         expect(Rails.cache).to receive(:delete_matched).with(
-          "cells/*content_blocks/*"
+          "cells/*"
         )
 
         subject.clear_cache
@@ -113,7 +113,7 @@ describe Decidim::TermCustomizer::Loader do
           "decidim_term_customizer/organization_#{organization.id}"
         )
         expect(Rails.cache).to receive(:delete_matched).with(
-          "cells/*content_blocks/*"
+          "cells/*"
         )
 
         subject.clear_cache
@@ -132,22 +132,24 @@ describe Decidim::TermCustomizer::Loader do
           "decidim_term_customizer/organization_#{organization.id}"
         )
         expect(Rails.cache).to receive(:delete_matched).with(
-          "cells/*content_blocks/*"
+          "cells/*"
         )
 
         subject.clear_cache
       end
     end
 
-    it "matches the cache keys of the content block cells" do
+    it "matches the cache keys of the cells only" do
       [
         Decidim::ContentBlocks::HeroCell,
-        Decidim::ParticipatoryProcesses::ContentBlocks::HighlightedProcessesCell
+        Decidim::ParticipatoryProcesses::ContentBlocks::HighlightedProcessesCell,
+        Decidim::Proposals::ProposalActivityCell
       ].each do |cell|
         key = cell.state_cache_key(:show, "abc")
         # `RedisCacheStore#delete_matched` matches the keys as a glob
-        expect(File.fnmatch("cells/*content_blocks/*", key)).to be(true), key
+        expect(File.fnmatch("cells/*", key)).to be(true), key
       end
+      expect(File.fnmatch("cells/*", "_session_id:abc")).to be(false)
     end
 
     # The MemCacheStore does not implement `delete_matched` which allows us to

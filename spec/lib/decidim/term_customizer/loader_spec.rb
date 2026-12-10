@@ -75,6 +75,12 @@ describe Decidim::TermCustomizer::Loader do
         expect(Rails.cache).to receive(:delete_matched).with(
           "decidim_term_customizer/system/*"
         )
+        expect(Rails.cache).to receive(:delete).with(
+          "decidim_term_customizer/system"
+        )
+        expect(Rails.cache).to receive(:delete_matched).with(
+          "cells/*content_blocks/*"
+        )
 
         subject.clear_cache
       end
@@ -84,6 +90,12 @@ describe Decidim::TermCustomizer::Loader do
       it "clears cache with correct key" do
         expect(Rails.cache).to receive(:delete_matched).with(
           "decidim_term_customizer/organization_#{organization.id}/*"
+        )
+        expect(Rails.cache).to receive(:delete).with(
+          "decidim_term_customizer/organization_#{organization.id}"
+        )
+        expect(Rails.cache).to receive(:delete_matched).with(
+          "cells/*content_blocks/*"
         )
 
         subject.clear_cache
@@ -97,6 +109,12 @@ describe Decidim::TermCustomizer::Loader do
         expect(Rails.cache).to receive(:delete_matched).with(
           "decidim_term_customizer/organization_#{organization.id}/*"
         )
+        expect(Rails.cache).to receive(:delete).with(
+          "decidim_term_customizer/organization_#{organization.id}"
+        )
+        expect(Rails.cache).to receive(:delete_matched).with(
+          "cells/*content_blocks/*"
+        )
 
         subject.clear_cache
       end
@@ -109,6 +127,12 @@ describe Decidim::TermCustomizer::Loader do
       it "clears cache with correct key" do
         expect(Rails.cache).to receive(:delete_matched).with(
           "decidim_term_customizer/organization_#{organization.id}/*"
+        )
+        expect(Rails.cache).to receive(:delete).with(
+          "decidim_term_customizer/organization_#{organization.id}"
+        )
+        expect(Rails.cache).to receive(:delete_matched).with(
+          "cells/*content_blocks/*"
         )
 
         subject.clear_cache
